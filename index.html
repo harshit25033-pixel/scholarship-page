@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholarships | CT University 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --ct-blue: #002a6c;
+            --ct-blue-2: #15489e;
+            --ct-gold: #f7c934;
+            --ct-bg: #f3f6fb;
+            --ct-white: #ffffff;
+            --ct-text: #202a39;
+            --ct-muted: #5d6d86;
+            --ct-line: #d5dfef;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow: 0 10px 28px rgba(6, 31, 74, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sch-container {
+            width: min(1100px, 92%);
+            margin: 34px auto 70px;
+        }
+
+        .sch-container {
+            width: min(1100px, 92%);
+            margin: 34px auto 70px;
+        }
+
+
+        .sch-section {
+            background: var(--ct-white);
+            padding: 26px;
+            margin-bottom: 24px;
+            font-family: 'Poppins', sans-serif;
+            color: var(--ct-text);
+            line-height: 1.65;
+        }
+
+        .sch-section-title {
+            font-family: 'DM Serif Display', serif;
+            color: var(--ct-blue);
+            font-size: clamp(1.45rem, 2.7vw, 2rem);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            margin-bottom: 8px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.03em;
+        }
+
+        .sch-section-title::before {
+            content: "";
+            width: 4px;
+            height: 1.3em;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffd548 0%, #f0a200 100%);
+            box-shadow: 0 0 0 4px rgba(255, 213, 72, 0.14);
+            flex: 0 0 auto;
+        }
+
+        .sch-section-subtitle {
+            color: var(--ct-muted);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .sch-overview-text {
+            color: #425875;
+            margin: 10px 0px;
+        }
+
+        .sch-banner {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sch-banner img {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        .sch-desc {
+            color: #415874;
+            margin: 15px 0px;
+        }
+
+        .sch-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .sch-box {
+            background: #f8fbff;
+            border: 1px solid var(--ct-line);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .sch-box h3 {
+            color: var(--ct-blue);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .sch-box ul {
+            padding-left: 18px;
+            color: #415874;
+        }
+
+        .sch-program-grid {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 14px;
+        }
+
+        .sch-program-grid li {
+            position: relative;
+            padding-left: 14px;
+            color: #415874;
+            font-size: inherit;
+        }
+
+        .sch-program-grid li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ct-gold);
+        }
+
+        .sch-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .sch-card {
+            border: 1px solid var(--ct-line);
+            border-radius: var(--radius-md);
+            background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+            padding: 16px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .sch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(7, 32, 78, 0.12);
+        }
+
+        .sch-card h3 {
+            color: var(--ct-blue);
+            font-size: 1rem;
+            line-height: 1.4;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .sch-card p,
+        .sch-card ul {
+            color: #455b77;
+            font-size: 0.9rem;
+        }
+
+        .sch-card ul {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+
+        .sch-eligibility-head {
+            display: inline-block;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            color: #7a5a00;
+            background: #fff5d8;
+            border: 1px solid #f2d67f;
+            border-radius: 999px;
+            padding: 4px 8px;
+        }
+
+        .sch-apply-btn {
+            display: inline-block;
+            margin-top: 12px;
+            text-decoration: none;
+            background: linear-gradient(130deg, var(--ct-blue), var(--ct-blue-2));
+            color: #fff;
+            border: 1px solid #0e3f90;
+            border-radius: 999px;
+            padding: 9px 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .sch-apply-btn:hover {
+            background: linear-gradient(130deg, #0b3a83, #1d57b5);
+        }
+
+        @media (max-width: 980px) {
+
+            .sch-cols,
+            .sch-cards,
+            .sch-program-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+
+            .sch-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="sch-container">
+        <section class="sch-section">
+            <h2 class="sch-section-title">Overview of Scholarship</h2>
+            <p class="sch-overview-text">CT University is committed to making quality education accessible to deserving
+                students through a wide range of scholarships. For the 2026 academic session, the university introduces
+                multiple scholarship opportunities designed to reward merit, support financial needs, and recognize
+                special categories of students.</p>
+        </section>
+
+        <section class="sch-section">
+            <h2 class="sch-section-title">Lt. Dr. Manmohan Singh Scholarship 2026</h2>
+            <p class="sch-section-subtitle">Empowering Students with Rs. 40 Crore</p>
+
+            <div class="sch-banner"><img src="https://lh3.googleusercontent.com/d/13BepLciebASytpd189N_dXbUS75WrSaO"
+                    alt="img-"></div>
+
+            <p class="sch-desc">CT University proudly announces the Rs. 40 crore Lt. Dr. Manmohan Singh Scholarship for
+                the 2026 academic session. Inspired by the legacy of Lt. Dr. Manmohan Singh, former Prime Minister of
+                India, this prestigious scholarship aims to support talented students in pursuing higher education
+                across diverse fields.</p>
+
+            <div class="sch-cols">
+                <article class="sch-box">
+                    <h3>Programs Covered</h3>
+                    <ul class="sch-program-grid">
+                        <li>Law</li>
+                        <li>Engineering</li>
+                        <li>Management</li>
+                        <li>Pharmacy</li>
+                        <li>Hotel Management</li>
+                        <li>Design and Innovation</li>
+                        <li>Allied and Healthcare</li>
+                    </ul>
+                </article>
+
+                <article class="sch-box">
+                    <h3>Why Choose This Scholarship?</h3>
+                    <ul>
+                        <li>Financial assistance to achieve academic goals</li>
+                        <li>Merit-based recognition through CTSET</li>
+                        <li>Honoring the legacy of a visionary leader</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="sch-cols">
+                <article class="sch-box">
+                    <h3>The Inspiration</h3>
+                    <p>Lt. Dr. Manmohan Singh's academic journey from Hindu College, Amritsar, to the University of
+                        Cambridge, where he studied on scholarship, continues to inspire generations.</p>
+                </article>
+
+                <article class="sch-box">
+                    <h3>Commitment to Excellence</h3>
+                    <p>Under Chancellor S. Charanjit Singh Channi, CT University reinforces its mission to promote
+                        academic excellence, support deserving students, and build socially responsible leaders.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sch-section">
+            <h2 class="sch-section-title">Scholarship Opportunities</h2>
+            <p class="sch-section-subtitle">Explore available scholarship categories.</p>
+
+            <div class="sch-cards">
+                <article class="sch-card">
+                    <h3>1. CTSET (CT Scholarship Entrance Test)</h3>
+                    <p>Students can earn scholarship benefits based on their performance in CTSET, with slabs defined in
+                        the University fee structure.</p>
+                    <span class="sch-eligibility-head">Eligibility</span>
+                    <ul>
+                        <li>Open to all students applying for admission at CT University</li>
+                        <li>Must register and appear for CTSET</li>
+                    </ul>
+                    <a href="https://ctset.ctuniversity.in/" class="sch-apply-btn">Apply Now</a>
+                </article>
+
+                <article class="sch-card">
+                    <h3>2. Alumni Scholarship</h3>
+                    <p>Lowest fee plus 25% one-time discount on first semester applicable fee. Uniform and library fee
+                        waiver if not refunded earlier.</p>
+                    <span class="sch-eligibility-head">Eligibility</span>
+                    <ul>
+                        <li>Must be an alumni of CT University</li>
+                        <li>Applicable for re-admission or new program enrollment</li>
+                    </ul>
+                </article>
+
+                <article class="sch-card">
+                    <h3>3. Sibling Scholarship</h3>
+                    <p>Lowest fee plus 25% one-time discount on first semester applicable fee.</p>
+                    <span class="sch-eligibility-head">Eligibility</span>
+                    <ul>
+                        <li>Applicable to the sibling of existing students</li>
+                    </ul>
+                </article>
+
+                <article class="sch-card">
+                    <h3>4. Teachers Scholarship (Non-CT)</h3>
+                    <p>Lowest fee (90% and above) plus 25% one-time discount on first semester applicable fee.</p>
+                    <span class="sch-eligibility-head">Eligibility</span>
+                    <ul>
+                        <li>Parent must be a regular teacher</li>
+                        <li>Institution must be recognized</li>
+                        <li>Minimum 1 year experience required</li>
+                    </ul>
+                </article>
+
+                <article class="sch-card">
+                    <h3>5. CT Staff / Supporting Staff Ward</h3>
+                    <p>Lowest fee plus 25% discount on every semester fee.</p>
+                    <span class="sch-eligibility-head">Eligibility</span>
+                    <ul>
+                        <li>Parent or guardian must be CT staff</li>
+                        <li>Minimum 1 year service required</li>
+                    </ul>
+                </article>
+
+                <article class="sch-card">
+                    <h3>6. Post Matric Scholarship (PMS)</h3>
+                    <p>Government-funded financial assistance including tuition support and maintenance allowance for
+                        selected courses.</p>
+                    <span class="sch-eligibility-head">Eligibility</span>
+                    <ul>
+                        <li>Must belong to ST/SC categories</li>
+                        <li>Must meet income criteria prescribed by government</li>
+                    </ul>
+                </article>
+
+                <article class="sch-card">
+                    <h3>7. Defence Scholarship</h3>
+                    <p>Up to 90% scholarship for wards of military personnel.</p>
+                    <span class="sch-eligibility-head">Eligibility</span>
+                    <ul>
+                        <li>Must be a child of military personnel on duty</li>
+                        <li>Valid proof required</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
